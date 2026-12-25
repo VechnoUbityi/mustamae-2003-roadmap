@@ -1,0 +1,243 @@
+{
+  "project": "Mustamäe 2003 (Sõpruse pst Sandbox)",
+  "exportedAt": "2026-12-25T19:56:09.000Z",
+  "categories": [
+    { "id": "opt", "name": "Оптимизация и Багфиксы", "color": "#f59e0b" },
+    { "id": "assets", "name": "3D-Ассеты и Здания", "color": "#ea580c" },
+    { "id": "map", "name": "Карта, Дороги и Рельеф", "color": "#10b981" },
+    { "id": "gameplay", "name": "Геймплей и Хаос", "color": "#ef4444" },
+    { "id": "anim", "name": "Анимации и Боёвка", "color": "#a855f7" },
+    { "id": "ai", "name": "ИИ и NPC", "color": "#06b6d4" },
+    { "id": "audio", "name": "Аудио и Атмосфера", "color": "#ec4899" }
+  ],
+  "phases": [
+    { "id": "base", "code": "БАЗА", "title": "Фундамент и Графика", "statusPill": "ГОТОВО", "agentTime": "ЗАВЕРШЕНО", "trigger": "Завершено — база для всех пакетов" },
+    { "id": "pack1", "code": "ПАКЕТ 1", "title": "Гаражи и Здания", "statusPill": "СЕЙЧАС", "agentTime": "15–20 мин", "trigger": "Начинать сейчас — база .gltf готова" },
+    { "id": "pack2", "code": "ПАКЕТ 2", "title": "2D-Карта и Парковки", "statusPill": "ДАЛЕЕ", "agentTime": "20–25 мин", "trigger": "После приёмки зданий Пакета 1" },
+    { "id": "pack3", "code": "ПАКЕТ 3", "title": "Рельеф и Заборы", "statusPill": "СКОРО", "agentTime": "20–30 мин", "trigger": "СТРОГО после утверждения 2D-дорог" },
+    { "id": "pack4", "code": "ПАКЕТ 4", "title": "Живые Дворы 2003", "statusPill": "ПЛАН", "agentTime": "15–20 мин", "trigger": "После фиксации рельефа (Пакет 3)" },
+    { "id": "pack5", "code": "ПАКЕТ 5", "title": "Геймплей и Хаос", "statusPill": "ПЛАН", "agentTime": "15–25 мин", "trigger": "Когда район и дворы готовы к навигации" },
+    { "id": "pack6", "code": "ПАКЕТ 6", "title": "Интерьеры и Полиш", "statusPill": "ПОЗЖЕ", "agentTime": "20+ мин", "trigger": "После стабилизации цикла дня Пакета 5" }
+  ],
+  "tasks": [
+    {
+      "id": "t_base_1",
+      "phaseId": "base",
+      "status": "done",
+      "categories": ["opt", "assets"],
+      "title": "Оптимизация жилых зданий (46 моделей)",
+      "trigger": "Базовый стандарт качества для всей карты",
+      "subtasks": [
+        { "text": "Перевод 46 зданий в u16 (<65 535 вершин)", "done": true },
+        { "text": "Запечённый 3×2 атлас окон 768×512 без бликов", "done": true },
+        { "text": "Устранение Z-fighting (0 пар) и safe_recalc_face_normals", "done": true },
+        { "text": "Переход на .gltf + общие PNG (EV:Img 718 → 195, FPS ×3)", "done": true }
+      ],
+      "agentPrompt": "Этап завершён. Все новые здания должны наследовать этот же стандарт (.gltf, u16, minFilter: 9987, общие PNG)."
+    },
+    {
+      "id": "t_base_2",
+      "phaseId": "base",
+      "status": "done",
+      "categories": ["opt"],
+      "title": "Оптимизация HUD и репорты движка",
+      "trigger": "Выполнено перед переходом к контенту",
+      "subtasks": [
+        { "text": "Таймер 10 Гц для ЭКГ и радара в demo.as", "done": true },
+        { "text": "Фикс FXAA и сэмплеров minFilter: 9987 по всей карте", "done": true },
+        { "text": "Баг-репорт static_batching u32 + авто-LOD", "done": true },
+        { "text": "Баг-репорт EV:Img Modified каждый кадр", "done": true }
+      ],
+      "agentPrompt": "Репорты сохранены в reports/ и готовы к передаче разработчику движка."
+    },
+    {
+      "id": "t_p1_1",
+      "phaseId": "pack1",
+      "status": "ongoing",
+      "categories": ["assets"],
+      "title": "Гаражный кооператив у McDonald's",
+      "trigger": "Первый приоритет из PLAYTEST_NOTES п.3",
+      "subtasks": [
+        { "text": "Заменить серый/коричневый кирпич на ворота и боксы 2000-х", "done": false },
+        { "text": "Общий атлас ворот tex_garage_atlas.png (512×512) с номерами", "done": false },
+        { "text": "Венттрубы, битумная кровля и парапет", "done": false },
+        { "text": "Фундамент-юбка −1.0 м под будущий рельеф", "done": false }
+      ],
+      "agentPrompt": "Переделай гаражные ряды у McDonald's в единый .gltf с общим атласом tex_garage_atlas.png (512×512), цоколем -1.0 м, u16 и minFilter: 9987."
+    },
+    {
+      "id": "t_p1_2",
+      "phaseId": "pack1",
+      "status": "ongoing",
+      "categories": ["assets", "opt"],
+      "title": "Аудит и доработка «сырых» коробок",
+      "trigger": "Параллельно с гаражами в одном прогоне",
+      "subtasks": [
+        { "text": "Проверить постройки со статусом REVIEW в BUILDINGS_CATALOG", "done": false },
+        { "text": "Добавить двери, решётки, витрины через общие PNG", "done": false },
+        { "text": "Экспорт в .gltf без роста числа Image-ассетов", "done": false },
+        { "text": "Рендер-превью в headless Blender (debug_previews/)", "done": false }
+      ],
+      "agentPrompt": "Проведи аудит недоделанных коробок в musta.json, доведи их до стандарта .gltf и отрендери контрольные превью в debug_previews/pack1_*.png."
+    },
+    {
+      "id": "t_p2_1",
+      "phaseId": "pack2",
+      "status": "next",
+      "categories": ["map"],
+      "title": "Точные дороги и сверка с картой Мустамяэ",
+      "trigger": "После закрытия сырых зданий (чтобы не двигать заезды дважды)",
+      "subtasks": [
+        { "text": "Закрыть ROADS_TODO.md (библиотека B088, Hesburger B081, Statoil)", "done": false },
+        { "text": "Уточнить геометрию проездов и тротуаров по OSM", "done": false },
+        { "text": "Добавить бордюры и плавные стыки асфальта", "done": false }
+      ]
+    },
+    {
+      "id": "t_p2_2",
+      "phaseId": "pack2",
+      "status": "next",
+      "categories": ["map"],
+      "title": "Разметка парковок на плоскости",
+      "trigger": "До поднятия рельефа (плоская 2D-основа)",
+      "subtasks": [
+        { "text": "Разметить дворовые карманы и парковки у ТЦ/TTHK", "done": false },
+        { "text": "Нанести дорожную разметку общим атласом", "done": false },
+        { "text": "Проверить зазоры > 0.04 м против Z-fighting", "done": false }
+      ]
+    },
+    {
+      "id": "t_p2_3",
+      "phaseId": "pack2",
+      "status": "next",
+      "categories": ["map", "opt"],
+      "title": "Разбор хаоса объектов на старте",
+      "trigger": "Вместе с финальной 2D-сеткой дорог",
+      "subtasks": [
+        { "text": "Убрать хаотично раскиданные знаки в точке спавна", "done": false },
+        { "text": "Расставить дорожные знаки по перекрёсткам Sõpruse pst", "done": false },
+        { "text": "Собрать знаки и столбы в квартальные .gltf-кластеры", "done": false }
+      ]
+    },
+    {
+      "id": "t_p3_1",
+      "phaseId": "pack3",
+      "status": "planned",
+      "categories": ["map"],
+      "title": "Единый модуль рельефа (terrain_height.py)",
+      "trigger": "Когда 2D-координаты дорог и парковок зафиксированы",
+      "subtasks": [
+        { "text": "Мягкий реалистичный уклон Мустамяэ к Siili / Linnu tee", "done": false },
+        { "text": "Приподнятые газоны и утопленные карманы парковок", "done": false },
+        { "text": "Авто-снап дорог, тротуаров и парковок на сетку высот", "done": false }
+      ]
+    },
+    {
+      "id": "t_p3_2",
+      "phaseId": "pack3",
+      "status": "planned",
+      "categories": ["map", "assets"],
+      "title": "Заборы и юбки фундаментов по рельефу",
+      "trigger": "Сразу после генерации карты высот",
+      "subtasks": [
+        { "text": "Проложить заборы вдоль частного сектора, TTHK и дворов", "done": false },
+        { "text": "Привязать секции заборов к наклону земли (кластеры .gltf)", "done": false },
+        { "text": "Проверить посадку цоколей всех зданий (0 висящих углов)", "done": false }
+      ]
+    },
+    {
+      "id": "t_p4_1",
+      "phaseId": "pack4",
+      "status": "planned",
+      "categories": ["assets", "audio"],
+      "title": "Кластерный декор дворов 2003",
+      "trigger": "После посадки земли, чтобы пропы стояли ровно",
+      "subtasks": [
+        { "text": "Остановки «Siili» / «Linnu tee» с расписанием", "done": false },
+        { "text": "Выбивалки для ковров, лавки, бетонные клумбы, детские горки", "done": false },
+        { "text": "Контейнерные площадки и гаражный антураж (покрышки, эстакада)", "done": false },
+        { "text": "Упаковка декора в квартальные .gltf (<65 535 вершин)", "done": false }
+      ]
+    },
+    {
+      "id": "t_p4_2",
+      "phaseId": "pack4",
+      "status": "planned",
+      "categories": ["audio", "opt"],
+      "title": "Освещение и контактная сеть Sõpruse pst",
+      "trigger": "Вместе с дворовыми кластерами",
+      "subtasks": [
+        { "text": "Троллейбусные опоры и провода вдоль проспекта", "done": false },
+        { "text": "Настройка ночных фонарей без просадки CPU", "done": false },
+        { "text": "Проверка ночного вида и баланса яркости", "done": false }
+      ]
+    },
+    {
+      "id": "t_p5_1",
+      "phaseId": "pack5",
+      "status": "planned",
+      "categories": ["gameplay", "ai"],
+      "title": "Эскалация «Дел на день» (Postal 2 стиль)",
+      "trigger": "Когда расставлены Maxima, киоск Ajalehed и дворы",
+      "subtasks": [
+        { "text": "Очередь в Maxima: мирный и хаотичный способы прохождения", "done": false },
+        { "text": "Сбор подписей у ворчливых жителей + обмен на газету из B047", "done": false },
+        { "text": "Работающий киоск / палатка «Шашлык» (покупка еды и хил HP)", "done": false }
+      ]
+    },
+    {
+      "id": "t_p5_2",
+      "phaseId": "pack5",
+      "status": "planned",
+      "categories": ["anim"],
+      "title": "Анимации оружия, стрельбы и ближнего боя",
+      "trigger": "Перед расширением боевого хаоса и полиции",
+      "subtasks": [
+        { "text": "Анимация стрельбы и отдачи от 1-го лица (viewmodel)", "done": false },
+        { "text": "Анимации перезарядки и смены оружия", "done": false },
+        { "text": "Анимации ударов ближнего боя (бита / монтировка из гаражей)", "done": false },
+        { "text": "Реакции попадания и падения у NPC", "done": false }
+      ]
+    },
+    {
+      "id": "t_p5_3",
+      "phaseId": "pack5",
+      "status": "planned",
+      "categories": ["gameplay", "ai"],
+      "title": "Интерактивный мир, сигналки и полиция",
+      "trigger": "После базовой боёвки и реакции NPC",
+      "subtasks": [
+        { "text": "Пинаемые мусорные баки и урны (разлёт + ущерб €)", "done": false },
+        { "text": "Сигнализации припаркованных авто при ударе", "done": false },
+        { "text": "Типажи NPC (пенсионеры, студенты TTHK, мужики в гаражах)", "done": false },
+        { "text": "Пороги ущерба: 500 € паника → 2 000 € патруль → 5 000 € погоня", "done": false }
+      ]
+    },
+    {
+      "id": "t_p6_1",
+      "phaseId": "pack6",
+      "status": "planned",
+      "categories": ["assets", "gameplay"],
+      "title": "Открытые гаражи и интерьер TTHK",
+      "trigger": "После утверждения базовых квестов и лута",
+      "subtasks": [
+        { "text": "1–2 открытых гаража с верстаком, канистрами и лутом", "done": false },
+        { "text": "Разбивка корпуса TTHK B169 на отдельные .gltf для интерьера", "done": false },
+        { "text": "Тайники за павильоном тары B023 и во дворах", "done": false }
+      ]
+    },
+    {
+      "id": "t_p6_2",
+      "phaseId": "pack6",
+      "status": "planned",
+      "categories": ["audio", "opt"],
+      "title": "3D-звук, радио 2003 и полировка",
+      "trigger": "Финальный проход перед играбельным билдом",
+      "subtasks": [
+        { "text": "Амбиент дворов, сигналки авто, голоса/реплики NPC", "done": false },
+        { "text": "Финальная проверка всех коллизий и багфиксы", "done": false },
+        { "text": "Синхронизация и чистка релизного билда", "done": false }
+      ]
+    }
+  ]
+}
