@@ -1,6 +1,6 @@
 {
   "project": "Mustamäe 2003 (Sõpruse pst Sandbox)",
-  "exportedAt": "2026-12-25T19:56:09.000Z",
+  "exportedAt": "2026-12-25T20:27:21.000Z",
   "categories": [
     { "id": "opt", "name": "Оптимизация и Багфиксы", "color": "#f59e0b" },
     { "id": "assets", "name": "3D-Ассеты и Здания", "color": "#ea580c" },
@@ -45,10 +45,10 @@
       "subtasks": [
         { "text": "Таймер 10 Гц для ЭКГ и радара в demo.as", "done": true },
         { "text": "Фикс FXAA и сэмплеров minFilter: 9987 по всей карте", "done": true },
-        { "text": "Баг-репорт static_batching u32 + авто-LOD", "done": true },
-        { "text": "Баг-репорт EV:Img Modified каждый кадр", "done": true }
+        { "text": "Баг-репорт static_batching u32 + авто-LOD (ожидает живой проверки)", "done": true },
+        { "text": "Баг-репорт EV:Img Modified (пофикшено в модуле 51: 0/0/0, norm 4.35–4.52 ms)", "done": true }
       ],
-      "agentPrompt": "Репорты сохранены в reports/ и готовы к передаче разработчику движка."
+      "agentPrompt": "EV:Img Modified пофикшен в модуле 51. В workspace/sdk/53/api.md добавлен авторепорт: bevy-launcher.exe --bug-report."
     },
     {
       "id": "t_p1_1",
