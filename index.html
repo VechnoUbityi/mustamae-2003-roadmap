@@ -229,7 +229,7 @@
     <!-- PRIMARY VIEW: TIMELINE -->
     <section id="timelineView" class="space-y-5">
       <div class="overflow-x-auto pb-4">
-        <div id="timelineGrid" class="min-w-[2050px] grid grid-cols-7 gap-3">
+        <div id="timelineGrid" class="grid gap-3">
           <!-- Rendered by JS: Row 1 (Banners), Row 2 (Chevron Arrow Bar), Row 3 (Cards) -->
         </div>
       </div>
@@ -476,12 +476,12 @@
         id: 'pack1',
         code: 'ПАКЕТ 1',
         title: 'Гаражи и Здания',
-        statusPill: 'СЕЙЧАС',
-        statusColor: '#f59e0b',
-        agentTime: '15–20 мин',
-        chevronLabel: 'ЭТАП 1 • СЕЙЧАС',
-        chevronBg: 'linear-gradient(90deg, #d97706, #f59e0b)',
-        trigger: 'Начинать сейчас — база .gltf готова',
+        statusPill: 'ГОТОВО',
+        statusColor: '#22c55e',
+        agentTime: 'ЗАВЕРШЕНО',
+        chevronLabel: 'ЭТАП 1 • ГОТОВО',
+        chevronBg: 'linear-gradient(90deg, #15803d, #22c55e)',
+        trigger: 'Готово к проверке в редакторе',
         svg: `<svg viewBox="0 0 280 96" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
           <defs>
             <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a160c"/><stop offset="100%" stop-color="#0f141e"/></linearGradient>
@@ -513,12 +513,12 @@
         id: 'pack2',
         code: 'ПАКЕТ 2',
         title: '2D-Карта и Парковки',
-        statusPill: 'ДАЛЕЕ',
-        statusColor: '#38bdf8',
-        agentTime: '20–25 мин',
-        chevronLabel: 'ЭТАП 2 • ПОСЛЕ П.1',
-        chevronBg: 'linear-gradient(90deg, #b45309, #ea580c)',
-        trigger: 'После приёмки зданий Пакета 1',
+        statusPill: 'ГОТОВО',
+        statusColor: '#22c55e',
+        agentTime: 'ЗАВЕРШЕНО',
+        chevronLabel: 'ЭТАП 2 • ГОТОВО',
+        chevronBg: 'linear-gradient(90deg, #15803d, #22c55e)',
+        trigger: 'Готово к проверке в редакторе',
         svg: `<svg viewBox="0 0 280 96" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
           <rect width="280" height="96" fill="#0d1821"/>
           <!-- Avenue perspective Sõpruse pst -->
@@ -541,12 +541,12 @@
         id: 'pack3',
         code: 'ПАКЕТ 3',
         title: 'Рельеф и Заборы',
-        statusPill: 'СКОРО',
-        statusColor: '#10b981',
-        agentTime: '20–30 мин',
-        chevronLabel: 'ЭТАП 3 • ПОСЛЕ 2D',
-        chevronBg: 'linear-gradient(90deg, #047857, #10b981)',
-        trigger: 'СТРОГО после утверждения 2D-дорог',
+        statusPill: 'ГОТОВО',
+        statusColor: '#22c55e',
+        agentTime: 'ЗАВЕРШЕНО',
+        chevronLabel: 'ЭТАП 3 • ГОТОВО',
+        chevronBg: 'linear-gradient(90deg, #15803d, #22c55e)',
+        trigger: 'Готово к проверке в редакторе',
         svg: `<svg viewBox="0 0 280 96" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
           <rect width="280" height="96" fill="#0a1917"/>
           <!-- Topographic contour lines -->
@@ -565,11 +565,11 @@
         id: 'pack4',
         code: 'ПАКЕТ 4',
         title: 'Живые Дворы 2003',
-        statusPill: 'ПЛАН',
-        statusColor: '#ec4899',
+        statusPill: 'СЕЙЧАС',
+        statusColor: '#f59e0b',
         agentTime: '15–20 мин',
-        chevronLabel: 'ЭТАП 4 • ПОСЛЕ РЕЛЬЕФА',
-        chevronBg: 'linear-gradient(90deg, #0e7490, #06b6d4)',
+        chevronLabel: 'ЭТАП 4 • СЕЙЧАС',
+        chevronBg: 'linear-gradient(90deg, #d97706, #f59e0b)',
         trigger: 'После фиксации рельефа (Пакет 3)',
         svg: `<svg viewBox="0 0 280 96" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
           <rect width="280" height="96" fill="#0e1424"/>
@@ -591,49 +591,78 @@
       {
         id: 'pack5',
         code: 'ПАКЕТ 5',
-        title: 'Геймплей и Хаос',
-        statusPill: 'ПЛАН',
-        statusColor: '#ef4444',
-        agentTime: '15–25 мин',
-        chevronLabel: 'ЭТАП 5 • МЕХАНИКИ',
-        chevronBg: 'linear-gradient(90deg, #b91c1c, #ef4444)',
-        trigger: 'Когда район и дворы готовы к навигации',
+        title: 'ИИ, Анимации и Физика хаоса',
+        statusPill: 'СЛЕДУЮЩЕЕ',
+        statusColor: '#38bdf8',
+        agentTime: '25–35 мин',
+        chevronLabel: 'ЭТАП 5 • СЛЕДУЮЩЕЕ',
+        chevronBg: 'linear-gradient(90deg, #0284c7, #06b6d4)',
+        trigger: 'После стабилизации дворов и фонарей (Пакет 4)',
         svg: `<svg viewBox="0 0 280 96" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
-          <rect width="280" height="96" fill="#1d0d13"/>
-          <!-- Police siren glows -->
-          <circle cx="95" cy="36" r="28" fill="#ef4444" fill-opacity="0.22"/>
-          <circle cx="185" cy="36" r="28" fill="#3b82f6" fill-opacity="0.22"/>
-          <!-- Crosshair -->
-          <circle cx="140" cy="48" r="22" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="6 4"/>
-          <line x1="140" y1="18" x2="140" y2="78" stroke="#ef4444" stroke-width="1.2" stroke-opacity="0.7"/>
-          <line x1="110" y1="48" x2="170" y2="48" stroke="#ef4444" stroke-width="1.2" stroke-opacity="0.7"/>
-          <circle cx="140" cy="48" r="3" fill="#fbbf24"/>
-          <!-- Chaos € badge -->
-          <text x="16" y="24" fill="#fca5a5" font-size="10" font-family="monospace" font-weight="bold">УЩЕРБ: 2000 €</text>
-          <text x="208" y="84" fill="#93c5fd" font-size="9" font-family="monospace">159 BPM</text>
+          <rect width="280" height="96" fill="#171024"/>
+          <circle cx="88" cy="48" r="24" fill="#06b6d4" fill-opacity="0.18" stroke="#06b6d4" stroke-width="1.4"/>
+          <circle cx="192" cy="48" r="24" fill="#a855f7" fill-opacity="0.18" stroke="#a855f7" stroke-width="1.4"/>
+          <line x1="112" y1="48" x2="168" y2="48" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="73" y="51" fill="#67e8f9" font-size="9" font-family="monospace" font-weight="bold">FSM</text>
+          <text x="176" y="51" fill="#d8b4fe" font-size="9" font-family="monospace" font-weight="bold">ANIM</text>
+          <text x="16" y="20" fill="#fca5a5" font-size="8" font-family="monospace">STAGGER · KICK · SPIT</text>
         </svg>`
       },
       {
         id: 'pack6',
         code: 'ПАКЕТ 6',
-        title: 'Интерьеры и Полиш',
+        title: 'Живой район, Экономика и Maxima',
+        statusPill: 'ПЛАН',
+        statusColor: '#ef4444',
+        agentTime: '25–35 мин',
+        chevronLabel: 'ЭТАП 6 • ПЛАН',
+        chevronBg: 'linear-gradient(90deg, #b91c1c, #ef4444)',
+        trigger: 'СТРОГО после нового FSM и анимаций NPC (Пакет 5)',
+        svg: `<svg viewBox="0 0 280 96" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+          <rect width="280" height="96" fill="#1d0d13"/>
+          <circle cx="70" cy="34" r="22" fill="#ef4444" fill-opacity="0.22"/>
+          <circle cx="210" cy="34" r="22" fill="#3b82f6" fill-opacity="0.22"/>
+          <rect x="88" y="24" width="104" height="48" rx="4" fill="#182132" stroke="#f59e0b" stroke-width="1.3"/>
+          <text x="104" y="42" fill="#fbbf24" font-size="9" font-family="monospace" font-weight="bold">MAXIMA 24H</text>
+          <text x="102" y="58" fill="#fca5a5" font-size="8" font-family="monospace">112: 4.5s | TAARA</text>
+          <rect x="0" y="78" width="280" height="18" fill="#111827"/>
+        </svg>`
+      },
+      {
+        id: 'pack7',
+        code: 'ПАКЕТ 7',
+        title: 'Нейронная озвучка NPC (RU TTS)',
+        statusPill: 'ПЛАН',
+        statusColor: '#ec4899',
+        agentTime: '20–25 мин',
+        chevronLabel: 'ЭТАП 7 • ОЗВУЧКА',
+        chevronBg: 'linear-gradient(90deg, #be185d, #ec4899)',
+        trigger: 'После фиксации всех состояний ИИ, 112 и квеста Maxima (Пакет 6)',
+        svg: `<svg viewBox="0 0 280 96" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+          <rect width="280" height="96" fill="#1a0d1c"/>
+          <path d="M22 48 H48 L56 26 L66 70 L76 18 L86 76 L96 34 L106 60 L114 48 H166 L174 30 L184 68 L194 22 L204 72 L214 38 L224 48 H258" fill="none" stroke="#ec4899" stroke-width="2"/>
+          <circle cx="140" cy="48" r="16" fill="#0f172a" stroke="#f472b6" stroke-width="1.5"/>
+          <text x="131" y="52" fill="#fbcfe8" font-size="9" font-family="monospace" font-weight="bold">RU</text>
+          <text x="16" y="20" fill="#f9a8d4" font-size="8" font-family="monospace">NEURAL TTS · 3D BARKS</text>
+        </svg>`
+      },
+      {
+        id: 'pack8',
+        code: 'ПАКЕТ 8',
+        title: 'Интерьеры и Полировка',
         statusPill: 'ПОЗЖЕ',
         statusColor: '#a855f7',
         agentTime: '20+ мин',
-        chevronLabel: 'ЭТАП 6 • ПОЛИШ',
+        chevronLabel: 'ЭТАП 8 • ПОЗЖЕ',
         chevronBg: 'linear-gradient(90deg, #7e22ce, #a855f7)',
-        trigger: 'После стабилизации цикла дня Пакета 5',
+        trigger: 'Финальный проход после озвучки и геймплея (Пакет 7)',
         svg: `<svg viewBox="0 0 280 96" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
           <rect width="280" height="96" fill="#160f24"/>
-          <!-- TTHK interior doorway -->
           <rect x="96" y="20" width="88" height="64" fill="#1e1b4b" stroke="#a855f7" stroke-width="1.5"/>
           <rect x="122" y="38" width="36" height="46" fill="#0b0e14" stroke="#c084fc" stroke-width="1.2"/>
-          <!-- Sound waves -->
           <path d="M36 48 Q46 32 46 48 T56 48" fill="none" stroke="#ec4899" stroke-width="2"/>
-          <path d="M22 48 Q36 22 36 48 T50 48" fill="none" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.5"/>
           <path d="M224 48 Q234 32 234 48 T244 48" fill="none" stroke="#ec4899" stroke-width="2"/>
-          <path d="M210 48 Q224 22 224 48 T238 48" fill="none" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.5"/>
-          <text x="124" y="32" fill="#e9d5ff" font-size="8" font-family="monospace">TTHK B169</text>
+          <text x="112" y="32" fill="#e9d5ff" font-size="8" font-family="monospace">TTHK · POLISH</text>
         </svg>`
       }
     ];
@@ -642,250 +671,908 @@
     // 3. PRE-POPULATED REALISTIC ROADMAP DATA (MUSTAMÄE 2003)
     // =========================================================================
     const DEFAULT_TASKS = [
-      // БАЗА
       {
-        id: 't_base_1',
-        phaseId: 'base',
-        status: 'done',
-        categories: ['opt', 'assets'],
-        title: 'Оптимизация жилых зданий (46 моделей)',
-        trigger: 'Базовый стандарт качества для всей карты',
-        subtasks: [
-          { text: 'Перевод 46 зданий в u16 (<65 535 вершин)', done: true },
-          { text: 'Запечённый 3×2 атлас окон 768×512 без бликов', done: true },
-          { text: 'Устранение Z-fighting (0 пар) и safe_recalc_face_normals', done: true },
-          { text: 'Переход на .gltf + общие PNG (EV:Img 718 → 195, FPS ×3)', done: true }
+        "id": "t_base_1",
+        "phaseId": "base",
+        "status": "done",
+        "categories": [
+          "opt",
+          "assets"
         ],
-        agentPrompt: 'Этап завершён. Все новые здания должны наследовать этот же стандарт (.gltf, u16, minFilter: 9987, общие PNG).'
-      },
-      {
-        id: 't_base_2',
-        phaseId: 'base',
-        status: 'done',
-        categories: ['opt'],
-        title: 'Оптимизация HUD и репорты движка',
-        trigger: 'Выполнено перед переходом к контенту',
-        subtasks: [
-          { text: 'Таймер 10 Гц для ЭКГ и радара в demo.as', done: true },
-          { text: 'Фикс FXAA и сэмплеров minFilter: 9987 по всей карте', done: true },
-          { text: 'Баг-репорт static_batching u32 + авто-LOD', done: true },
-          { text: 'Баг-репорт EV:Img Modified каждый кадр', done: true }
+        "title": "Оптимизация жилых зданий (46 моделей)",
+        "trigger": "Базовый стандарт качества для всей карты",
+        "subtasks": [
+          {
+            "text": "Перевод 46 зданий в u16 (<65 535 вершин)",
+            "done": true
+          },
+          {
+            "text": "Запечённый 3×2 атлас окон 768×512 без бликов",
+            "done": true
+          },
+          {
+            "text": "Устранение Z-fighting (0 пар) и safe_recalc_face_normals",
+            "done": true
+          },
+          {
+            "text": "Переход на .gltf + общие PNG (EV:Img 718 → 195, FPS ×3)",
+            "done": true
+          }
         ],
-        agentPrompt: 'Репорты сохранены в reports/ и готовы к передаче разработчику движка.'
+        "agentPrompt": "Этап завершён. Все новые здания должны наследовать этот же стандарт (.gltf, u16, minFilter: 9987, общие PNG)."
       },
-
-      // ПАКЕТ 1
       {
-        id: 't_p1_1',
-        phaseId: 'pack1',
-        status: 'ongoing',
-        categories: ['assets'],
-        title: 'Гаражный кооператив у McDonald\'s',
-        trigger: 'Первый приоритет из PLAYTEST_NOTES п.3',
-        subtasks: [
-          { text: 'Заменить серый/коричневый кирпич на ворота и боксы 2000-х', done: false },
-          { text: 'Общий атлас ворот tex_garage_atlas.png (512×512) с номерами', done: false },
-          { text: 'Венттрубы, битумная кровля и парапет', done: false },
-          { text: 'Фундамент-юбка −1.0 м под будущий рельеф', done: false }
+        "id": "t_base_2",
+        "phaseId": "base",
+        "status": "done",
+        "categories": [
+          "opt"
         ],
-        agentPrompt: 'Переделай гаражные ряды у McDonald\'s в единый .gltf с общим атласом tex_garage_atlas.png (512×512), цоколем -1.0 м, u16 и minFilter: 9987.'
-      },
-      {
-        id: 't_p1_2',
-        phaseId: 'pack1',
-        status: 'ongoing',
-        categories: ['assets', 'opt'],
-        title: 'Аудит и доработка «сырых» коробок',
-        trigger: 'Параллельно с гаражами в одном прогоне',
-        subtasks: [
-          { text: 'Проверить постройки со статусом REVIEW в BUILDINGS_CATALOG', done: false },
-          { text: 'Добавить двери, решётки, витрины через общие PNG', done: false },
-          { text: 'Экспорт в .gltf без роста числа Image-ассетов', done: false },
-          { text: 'Рендер-превью в headless Blender (debug_previews/)', done: false }
+        "title": "Оптимизация HUD и репорты движка",
+        "trigger": "Выполнено перед переходом к контенту",
+        "subtasks": [
+          {
+            "text": "Таймер 10 Гц для ЭКГ и радара в demo.as",
+            "done": true
+          },
+          {
+            "text": "Фикс FXAA и сэмплеров minFilter: 9987 по всей карте",
+            "done": true
+          },
+          {
+            "text": "Баг-репорт static_batching u32 + авто-LOD (в SDK 54 авто-LOD удалён, переход на ручные _lod1/_lod2 + туман)",
+            "done": true
+          },
+          {
+            "text": "Баг-репорт EV:Img Modified (пофикшено в модуле 51: 0/0/0, norm 4.35–4.52 ms)",
+            "done": true
+          }
         ],
-        agentPrompt: 'Проведи аудит недоделанных коробок в musta.json, доведи их до стандарта .gltf и отрендери контрольные превью в debug_previews/pack1_*.png.'
+        "agentPrompt": "Синхронизировано с SDK 54 (api.md обновлён): авто-LOD убран (ручные _lod1/_lod2 + отсечение за туманом fog_distance: 320.0), saveGame v2 сохраняет VM/воркеров/сущности, в LAN реплицируются applyImpulse/onCollision/onShot/playModelSound."
       },
       {
-        id: 't_p1_3',
-        phaseId: 'pack1',
-        status: 'next',
-        categories: ['assets', 'map'],
-        title: 'Корректная ориентация моделей домов (расположение подъездов как в реальной жизни)',
-        trigger: 'При сборке и приёмке зданий Пакета 1 (до фиксации 2D-дорог и финальной полировки)',
-        subtasks: [
-          { text: 'Исправить поворот (yaw/rotation) 3D-моделей зданий так, чтобы фасады с подъездами смотрели в ту же сторону, что и в реальности (сейчас многие дома развёрнуты подъездами не туда).', done: false },
-          { text: 'Автоматически определять лицевую сторону здания по данным OpenStreetMap: искать точки с тегом entrance (entrance=main, entrance=staircase, entrance=yes) на контуре здания и ориентировать модель подъездами в сторону этих точек.', done: false },
-          { text: 'Для зданий без тегов entrance в OSM реализовать запасной вариант (ориентация к ближайшему дворовому проезду highway=service / residential) и добавить поддержку ручного переопределения угла поворота (например, rotation_override по osm_id) для точечных правок.', done: false }
+        "id": "t_p1_1",
+        "phaseId": "pack1",
+        "status": "done",
+        "categories": [
+          "assets"
         ],
-        agentPrompt: 'Исправь yaw/rotation 3D-моделей зданий так, чтобы подъезды смотрели в реальную сторону: по тегам OSM entrance (main, staircase, yes) на контуре здания, с fallback на ближайший проезд highway=service / residential и поддержкой ручного rotation_override по osm_id.'
+        "title": "Гаражный кооператив у McDonald's",
+        "trigger": "Первый приоритет из PLAYTEST_NOTES п.3",
+        "subtasks": [
+          {
+            "text": "Заменить серый/коричневый кирпич на ворота и боксы 2000-х",
+            "done": true
+          },
+          {
+            "text": "Общий атлас ворот tex_garage_atlas.png (512×512) с номерами",
+            "done": true
+          },
+          {
+            "text": "Венттрубы, битумная кровля и парапет",
+            "done": true
+          },
+          {
+            "text": "Фундамент-юбка −1.0 м под будущий рельеф",
+            "done": true
+          }
+        ],
+        "agentPrompt": "Готово: b102_garage_coop.gltf (B102: 8 боксов + B103: 3 бокса), tex_garage_atlas.png, юбка -1.0 м, u16, minFilter: 9987; старые компоненты удалены из siili_buildings_low.glb."
       },
-
-      // ПАКЕТ 2
       {
-        id: 't_p2_1',
-        phaseId: 'pack2',
-        status: 'next',
-        categories: ['map'],
-        title: 'Точные дороги и сверка с картой Мустамяэ',
-        trigger: 'После закрытия сырых зданий (чтобы не двигать заезды дважды)',
-        subtasks: [
-          { text: 'Закрыть ROADS_TODO.md (библиотека B088, Hesburger B081, Statoil)', done: false },
-          { text: 'Уточнить геометрию проездов и тротуаров по OSM', done: false },
-          { text: 'Добавить бордюры и плавные стыки асфальта', done: false }
+        "id": "t_p1_2",
+        "phaseId": "pack1",
+        "status": "done",
+        "categories": [
+          "assets",
+          "opt"
+        ],
+        "title": "Аудит и доработка «сырых» коробок",
+        "trigger": "Параллельно с гаражами в одном прогоне",
+        "subtasks": [
+          {
+            "text": "Проверить постройки со статусом REVIEW в BUILDINGS_CATALOG",
+            "done": true
+          },
+          {
+            "text": "Добавить двери, решётки, витрины через общие PNG",
+            "done": true
+          },
+          {
+            "text": "Экспорт в .gltf без роста числа Image-ассетов",
+            "done": true
+          },
+          {
+            "text": "Рендер-превью в headless Blender (debug_previews/)",
+            "done": true
+          }
+        ],
+        "agentPrompt": "Готово: 21 оставшийся REVIEW/коммерческий .glb переведён в .gltf + общие PNG (minFilter: 9987, doubleSided: false, 0 ошибок по 72/72 моделям в assets/ и workspace/assets/). Превью: debug_previews/pack1_garages_*.png."
+      },
+      {
+        "id": "t_p1_3",
+        "phaseId": "pack1",
+        "status": "done",
+        "categories": [
+          "assets",
+          "map"
+        ],
+        "title": "Корректная ориентация моделей домов (расположение подъездов как в реальной жизни)",
+        "trigger": "При сборке и приёмке зданий Пакета 1 (до фиксации 2D-дорог и финальной полировки)",
+        "subtasks": [
+          {
+            "text": "Исправить поворот (yaw/rotation) 3D-моделей зданий так, чтобы фасады с подъездами смотрели в ту же сторону, что и в реальности (сейчас многие дома развёрнуты подъездами не туда).",
+            "done": true
+          },
+          {
+            "text": "Автоматически определять лицевую сторону здания по данным OpenStreetMap: искать точки с тегом entrance (entrance=main, entrance=staircase, entrance=yes) на контуре здания и ориентировать модель подъездами в сторону этих точек.",
+            "done": true
+          },
+          {
+            "text": "Для зданий без тегов entrance в OSM реализовать запасной вариант (ориентация к ближайшему дворовому проезду highway=service / residential) и добавить поддержку ручного переопределения угла поворота (например, rotation_override по osm_id) для точечных правок.",
+            "done": true
+          }
+        ],
+        "agentPrompt": "Исправь yaw/rotation 3D-моделей зданий так, чтобы подъезды смотрели в реальную сторону: по тегам OSM entrance (main, staircase, yes) на контуре здания, с fallback на ближайший проезд highway=service / residential и поддержкой ручного rotation_override по osm_id."
+      },
+      {
+        "id": "t_p2_0",
+        "phaseId": "pack2",
+        "status": "done",
+        "categories": [
+          "opt",
+          "assets",
+          "map"
+        ],
+        "title": "Системная классификация и ориентация малых строений (OSM)",
+        "trigger": "Системный фикс генератора — выполнено",
+        "subtasks": [
+          {
+            "text": "Добавить распознавание ТП (power=substation, building=transformer_tower, substation=*) со своим пресетом/моделью подстанции вместо гаражного бокса",
+            "done": true
+          },
+          {
+            "text": "Включить гаражные кооперативы в общую систему ориентации фасадов/ворот",
+            "done": true
+          },
+          {
+            "text": "Поддержать ручной rotation_override по osm_id для спорных гаражей и будок",
+            "done": true
+          }
+        ],
+        "agentPrompt": "Готово: добавлен модуль blender_src/osm_small_buildings.py с классификатором power=substation / building=transformer_tower / substation=* и таблицей SMALL_BUILDING_OVERRIDES (rotation_override_deg, kind_override, blocks_override)."
+      },
+      {
+        "id": "t_p2_roof",
+        "phaseId": "pack2",
+        "status": "done",
+        "categories": [
+          "assets",
+          "opt"
+        ],
+        "title": "Фикс артефакта геометрии на крыше Г-образных зданий",
+        "trigger": "Баг крыши — устранено",
+        "subtasks": [
+          {
+            "text": "Проверить генератор крыш и лифтовых шахт у Г-образного дома возле McDonald's",
+            "done": true
+          },
+          {
+            "text": "Найти и устранить вытянутый треугольный/трапециевидный артефакт на стыке секций",
+            "done": true
+          },
+          {
+            "text": "Пересобрать модель в .gltf (u16, minFilter: 9987, doubleSided: false) и синхронизировать с workspace/",
+            "done": true
+          }
+        ],
+        "agentPrompt": "Готово: из siili_roofs_real.glb удалены 3 целые связные компоненты — старый артефакт крыши над Г-стыком B057 (-195.3, 107.4, y=24.02..25.82) и старые плоские крыши над B102/B103 (y=3.52). Синхронизировано с workspace/."
+      },
+      {
+        "id": "t_p2_mc_loc",
+        "phaseId": "pack2",
+        "status": "done",
+        "categories": [
+          "assets",
+          "map"
+        ],
+        "title": "Доработка локации у McDonald's (парковка и гаражи)",
+        "trigger": "Выполнено — готово к проверке в редакторе",
+        "subtasks": [
+          {
+            "text": "Парковка b099_sipelga_parking: придвинуть вплотную к стене жилого дома (убрать зазор)",
+            "done": true
+          },
+          {
+            "text": "Парковка b099_sipelga_parking: добавить заезд/рампу для авто на 2-й уровень с корректными коллизиями",
+            "done": true
+          },
+          {
+            "text": "Парковка b099_sipelga_parking: добавить дверь/вход со стороны парковки в жилой дом",
+            "done": true
+          },
+          {
+            "text": "B103 (меньшее строение на 3 бокса): переделать в трансформаторную будку и укоротить на 1 блок (ширина 2 блока вместо 3)",
+            "done": true
+          },
+          {
+            "text": "B102 (длинный ряд гаражей): развернуть ворота на 180° (как в реальности)",
+            "done": true
+          }
+        ],
+        "agentPrompt": "Готово: b099_sipelga_parking.gltf пересобран с открытым заездом/рампой и 6 плавными ступенями коллизии в musta.json + дверями в дом на 1-м и 2-м уровнях; B103 переделан в 2-блочную ТП с табличками 10 kV; ворота B102 развёрнуты на 180°."
+      },
+      {
+        "id": "t_p2_1",
+        "phaseId": "pack2",
+        "status": "done",
+        "categories": [
+          "map"
+        ],
+        "title": "Точные дороги и сверка с картой Мустамяэ",
+        "trigger": "После закрытия сырых зданий (чтобы не двигать заезды дважды)",
+        "subtasks": [
+          {
+            "text": "Закрыть ROADS_TODO.md (библиотека B088, Hesburger B081, Statoil)",
+            "done": true
+          },
+          {
+            "text": "Уточнить геометрию проездов и тротуаров по OSM",
+            "done": true
+          },
+          {
+            "text": "Добавить бордюры и плавные стыки асфальта",
+            "done": true
+          }
         ]
       },
       {
-        id: 't_p2_2',
-        phaseId: 'pack2',
-        status: 'next',
-        categories: ['map'],
-        title: 'Разметка парковок на плоскости',
-        trigger: 'До поднятия рельефа (плоская 2D-основа)',
-        subtasks: [
-          { text: 'Разметить дворовые карманы и парковки у ТЦ/TTHK', done: false },
-          { text: 'Нанести дорожную разметку общим атласом', done: false },
-          { text: 'Проверить зазоры > 0.04 м против Z-fighting', done: false }
+        "id": "t_p2_2",
+        "phaseId": "pack2",
+        "status": "done",
+        "categories": [
+          "map"
+        ],
+        "title": "Разметка парковок на плоскости",
+        "trigger": "До поднятия рельефа (плоская 2D-основа)",
+        "subtasks": [
+          {
+            "text": "Разметить дворовые карманы и парковки у ТЦ/TTHK",
+            "done": true
+          },
+          {
+            "text": "Нанести дорожную разметку общим атласом",
+            "done": true
+          },
+          {
+            "text": "Проверить зазоры > 0.04 м против Z-fighting",
+            "done": true
+          }
         ]
       },
       {
-        id: 't_p2_3',
-        phaseId: 'pack2',
-        status: 'next',
-        categories: ['map', 'opt'],
-        title: 'Разбор хаоса объектов на старте',
-        trigger: 'Вместе с финальной 2D-сеткой дорог',
-        subtasks: [
-          { text: 'Убрать хаотично раскиданные знаки в точке спавна', done: false },
-          { text: 'Расставить дорожные знаки по перекрёсткам Sõpruse pst', done: false },
-          { text: 'Собрать знаки и столбы в квартальные .gltf-кластеры', done: false }
-        ]
-      },
-
-      // ПАКЕТ 3
-      {
-        id: 't_p3_1',
-        phaseId: 'pack3',
-        status: 'planned',
-        categories: ['map'],
-        title: 'Единый модуль рельефа (terrain_height.py)',
-        trigger: 'Когда 2D-координаты дорог и парковок зафиксированы',
-        subtasks: [
-          { text: 'Мягкий реалистичный уклон Мустамяэ к Siili / Linnu tee', done: false },
-          { text: 'Приподнятые газоны и утопленные карманы парковок', done: false },
-          { text: 'Авто-снап дорог, тротуаров и парковок на сетку высот', done: false }
+        "id": "t_p2_3",
+        "phaseId": "pack2",
+        "status": "done",
+        "categories": [
+          "map",
+          "opt"
+        ],
+        "title": "Разбор хаоса объектов на старте",
+        "trigger": "Вместе с финальной 2D-сеткой дорог",
+        "subtasks": [
+          {
+            "text": "Убрать хаотично раскиданные знаки в точке спавна",
+            "done": true
+          },
+          {
+            "text": "Расставить дорожные знаки по перекрёсткам Sõpruse pst",
+            "done": true
+          },
+          {
+            "text": "Собрать знаки и столбы в квартальные .gltf-кластеры",
+            "done": true
+          }
         ]
       },
       {
-        id: 't_p3_2',
-        phaseId: 'pack3',
-        status: 'planned',
-        categories: ['map', 'assets'],
-        title: 'Заборы и юбки фундаментов по рельефу',
-        trigger: 'Сразу после генерации карты высот',
-        subtasks: [
-          { text: 'Проложить заборы вдоль частного сектора, TTHK и дворов', done: false },
-          { text: 'Привязать секции заборов к наклону земли (кластеры .gltf)', done: false },
-          { text: 'Проверить посадку цоколей всех зданий (0 висящих углов)', done: false }
-        ]
-      },
-
-      // ПАКЕТ 4
-      {
-        id: 't_p4_1',
-        phaseId: 'pack4',
-        status: 'planned',
-        categories: ['assets', 'audio'],
-        title: 'Кластерный декор дворов 2003',
-        trigger: 'После посадки земли, чтобы пропы стояли ровно',
-        subtasks: [
-          { text: 'Остановки «Siili» / «Linnu tee» с расписанием', done: false },
-          { text: 'Выбивалки для ковров, лавки, бетонные клумбы, детские горки', done: false },
-          { text: 'Контейнерные площадки и гаражный антураж (покрышки, эстакада)', done: false },
-          { text: 'Упаковка декора в квартальные .gltf (<65 535 вершин)', done: false }
+        "id": "t_p3_1",
+        "phaseId": "pack3",
+        "status": "done",
+        "categories": [
+          "map"
+        ],
+        "title": "Единый модуль рельефа (terrain_height.py)",
+        "trigger": "Когда 2D-координаты дорог и парковок зафиксированы",
+        "subtasks": [
+          {
+            "text": "Мягкий реалистичный уклон Мустамяэ к Siili / Linnu tee",
+            "done": true
+          },
+          {
+            "text": "Приподнятые газоны и утопленные карманы парковок",
+            "done": true
+          },
+          {
+            "text": "Авто-снап дорог, тротуаров и парковок на сетку высот",
+            "done": true
+          }
         ]
       },
       {
-        id: 't_p4_2',
-        phaseId: 'pack4',
-        status: 'planned',
-        categories: ['audio', 'opt'],
-        title: 'Освещение и контактная сеть Sõpruse pst',
-        trigger: 'Вместе с дворовыми кластерами',
-        subtasks: [
-          { text: 'Троллейбусные опоры и провода вдоль проспекта', done: false },
-          { text: 'Настройка ночных фонарей без просадки CPU', done: false },
-          { text: 'Проверка ночного вида и баланса яркости', done: false }
-        ]
-      },
-
-      // ПАКЕТ 5
-      {
-        id: 't_p5_1',
-        phaseId: 'pack5',
-        status: 'planned',
-        categories: ['gameplay', 'ai'],
-        title: 'Эскалация «Дел на день» (Postal 2 стиль)',
-        trigger: 'Когда расставлены Maxima, киоск Ajalehed и дворы',
-        subtasks: [
-          { text: 'Очередь в Maxima: мирный и хаотичный способы прохождения', done: false },
-          { text: 'Сбор подписей у ворчливых жителей + обмен на газету из B047', done: false },
-          { text: 'Работающий киоск / палатка «Шашлык» (покупка еды и хил HP)', done: false }
+        "id": "t_p3_2",
+        "phaseId": "pack3",
+        "status": "done",
+        "categories": [
+          "map",
+          "assets"
+        ],
+        "title": "Заборы и юбки фундаментов по рельефу",
+        "trigger": "Сразу после генерации карты высот",
+        "subtasks": [
+          {
+            "text": "Проложить заборы вдоль частного сектора, TTHK и дворов",
+            "done": true
+          },
+          {
+            "text": "Привязать секции заборов к наклону земли (кластеры .gltf)",
+            "done": true
+          },
+          {
+            "text": "Проверить посадку цоколей всех зданий (0 висящих углов)",
+            "done": true
+          }
         ]
       },
       {
-        id: 't_p5_2',
-        phaseId: 'pack5',
-        status: 'planned',
-        categories: ['anim'],
-        title: 'Анимации оружия, стрельбы и ближнего боя',
-        trigger: 'Перед расширением боевого хаоса и полиции',
-        subtasks: [
-          { text: 'Анимация стрельбы и отдачи от 1-го лица (viewmodel)', done: false },
-          { text: 'Анимации перезарядки и смены оружия', done: false },
-          { text: 'Анимации ударов ближнего боя (бита / монтировка из гаражей)', done: false },
-          { text: 'Реакции попадания и падения у NPC', done: false }
+        "id": "t_p4_1",
+        "phaseId": "pack4",
+        "status": "planned",
+        "categories": [
+          "assets",
+          "audio"
+        ],
+        "title": "Кластерный декор дворов 2003",
+        "trigger": "После посадки земли, чтобы пропы стояли ровно",
+        "subtasks": [
+          {
+            "text": "Остановки «Siili» / «Linnu tee» с расписанием",
+            "done": false
+          },
+          {
+            "text": "Выбивалки для ковров, лавки, бетонные клумбы, детские горки",
+            "done": false
+          },
+          {
+            "text": "Контейнерные площадки и гаражный антураж (покрышки, эстакада)",
+            "done": false
+          },
+          {
+            "text": "Упаковка декора в квартальные .gltf (<65 535 вершин)",
+            "done": false
+          }
         ]
       },
       {
-        id: 't_p5_3',
-        phaseId: 'pack5',
-        status: 'planned',
-        categories: ['gameplay', 'ai'],
-        title: 'Интерактивный мир, сигналки и полиция',
-        trigger: 'После базовой боёвки и реакции NPC',
-        subtasks: [
-          { text: 'Пинаемые мусорные баки и урны (разлёт + ущерб €)', done: false },
-          { text: 'Сигнализации припаркованных авто при ударе', done: false },
-          { text: 'Типажи NPC (пенсионеры, студенты TTHK, мужики в гаражах)', done: false },
-          { text: 'Пороги ущерба: 500 € паника → 2 000 € патруль → 5 000 € погоня', done: false }
-        ]
-      },
-
-      // ПАКЕТ 6
-      {
-        id: 't_p6_1',
-        phaseId: 'pack6',
-        status: 'planned',
-        categories: ['assets', 'gameplay'],
-        title: 'Открытые гаражи и интерьер TTHK',
-        trigger: 'После утверждения базовых квестов и лута',
-        subtasks: [
-          { text: '1–2 открытых гаража с верстаком, канистрами и лутом', done: false },
-          { text: 'Разбивка корпуса TTHK B169 на отдельные .gltf для интерьера', done: false },
-          { text: 'Тайники за павильоном тары B023 и во дворах', done: false }
+        "id": "t_p4_2",
+        "phaseId": "pack4",
+        "status": "planned",
+        "categories": [
+          "audio",
+          "opt"
+        ],
+        "title": "Освещение и контактная сеть Sõpruse pst",
+        "trigger": "Вместе с дворовыми кластерами",
+        "subtasks": [
+          {
+            "text": "Троллейбусные опоры и провода вдоль проспекта",
+            "done": false
+          },
+          {
+            "text": "Настройка ночных фонарей без просадки CPU",
+            "done": false
+          },
+          {
+            "text": "Проверка ночного вида и баланса яркости",
+            "done": false
+          }
         ]
       },
       {
-        id: 't_p6_2',
-        phaseId: 'pack6',
-        status: 'planned',
-        categories: ['audio', 'opt'],
-        title: '3D-звук, радио 2003 и полировка',
-        trigger: 'Финальный проход перед играбельным билдом',
-        subtasks: [
-          { text: 'Амбиент дворов, сигналки авто, голоса/реплики NPC', done: false },
-          { text: 'Финальная проверка всех коллизий и багфиксы', done: false },
-          { text: 'Синхронизация и чистка релизного билда', done: false }
+        "id": "t_p5_spawn_safety",
+        "phaseId": "pack5",
+        "status": "next",
+        "categories": [
+          "gameplay",
+          "ai",
+          "opt"
+        ],
+        "title": "Старт без спавн-агра, фикс коллизий и тележек",
+        "trigger": "Предварительный багфикс перед пересборкой FSM и физики бросков",
+        "subtasks": [
+          {
+            "text": "Убрать невидимые коллайдеры и спавн-урон на старте/респавне (окно защиты startupGraceTimer, сброс агрессии NPC и курьера)",
+            "done": true
+          },
+          {
+            "text": "Зафиксировать корректный зазор тележек Maxima и динамических пропов над рельефом/парковкой (без выталкивания Jolt)",
+            "done": true
+          },
+          {
+            "text": "Подтвердить в контрольном плейтесте в игре чистое прохождение старта, зоны Maxima и отсутствие цикличного урона",
+            "done": false
+          }
+        ],
+        "agentPrompt": "Проведи контрольный плейтест в игре после фиксов demo.as / musta.json: убедись через [F8] POS/RAY и LAST DMG, что перед Maxima нет невидимых стен, тележки не улетают и на спавне нет фантомного урона."
+      },
+      {
+        "id": "t_p5_weapons_vm",
+        "phaseId": "pack5",
+        "status": "planned",
+        "categories": [
+          "anim"
+        ],
+        "title": "Анимации оружия и ближнего боя от 1-го лица",
+        "trigger": "В паре с боевой логикой NPC (объединено из черновика Пакета 5 без дубля по NPC)",
+        "subtasks": [
+          {
+            "text": "Анимация стрельбы и отдачи от 1-го лица (viewmodel ПМ и двустволки)",
+            "done": false
+          },
+          {
+            "text": "Анимации перезарядки и плавной смены оружия (кулаки / бита / монтировка / ПМ / дробовик)",
+            "done": false
+          },
+          {
+            "text": "Анимации ударов ближнего боя (бита / монтировка из гаражей) и пинка с корректным таймингом хита",
+            "done": false
+          }
+        ],
+        "agentPrompt": "Настрой и отполируй анимации viewmodel от 1-го лица: выстрел и отдача, перезарядка, смена оружия и замах битой/монтировкой/ногой с синхронизацией момента нанесения урона."
+      },
+      {
+        "id": "t_p5_npc_fsm",
+        "phaseId": "pack5",
+        "status": "next",
+        "categories": [
+          "ai",
+          "anim"
+        ],
+        "title": "Блок 1.1 · Конечный автомат поведения (FSM) и логика движения NPC",
+        "trigger": "Ядро блока «Поведение, реакции и анимации NPC» — база для реакций, свидетелей и очереди Maxima",
+        "subtasks": [
+          {
+            "text": "Единый FSM: Routine (очередь, прогулка, ожидание, мелкие бытовые действия) → Alert (звук/выстрел/драка) → Flee/Panic → Combat/Chase → Stagger/Reaction → Knockdown/Recover → KO [Готовность: чёткие переходы без залипаний]",
+            "done": false
+          },
+          {
+            "text": "Архетипы поведения: пугливые прохожие (сразу в панику), обычные жители (огрызаются или убегают), агрессивные (гопники/охранники/полиция — идут в ответку или занимают позицию) [Готовность: разные профили реакций]",
+            "done": false
+          },
+          {
+            "text": "Нормальное огибание препятствий и переключение скоростей: шаг / быстрая ходьба / спринт / хромота [Готовность: 0 застреваний на углах/пропах и 0 телепортов]",
+            "done": false
+          }
+        ],
+        "agentPrompt": "Реализуй единый FSM в NpcAgent (Routine, Alert, Flee/Panic, Combat/Chase, Stagger, Knockdown/Recover, KO) для пугливых, обычных и агрессивных архетипов с обходом препятствий и переключением скоростей."
+      },
+      {
+        "id": "t_p5_npc_gunshot",
+        "phaseId": "pack5",
+        "status": "planned",
+        "categories": [
+          "ai",
+          "anim"
+        ],
+        "title": "Блок 1.2 · Реакция NPC на стрельбу и попадания (убрать «терминаторов»)",
+        "trigger": "После каркаса FSM (Блок 1.1) — убирает бесстрашных NPC",
+        "subtasks": [
+          {
+            "text": "Звук выстрела рядом: мирные NPC в радиусе пригибаются, закрывают голову руками и разбегаются в разные стороны; агрессивные переходят в боевую стойку или ищут укрытие [Готовность: мгновенный триггер по радиусу выстрела]",
+            "done": false
+          },
+          {
+            "text": "Попадание пули: обязательный хитстан (прерывание ходьбы/атаки, отшатывание в сторону удара, отбрасывание) вместо бега напролом на игрока [Готовность: прерывание атаки при каждом попадании]",
+            "done": false
+          },
+          {
+            "text": "Состояние ранения при низком HP (< 35%): хромота, замедление, падение/отползание или попытка убежать, бросив бой [Готовность: видимая потеря боеспособности при ранении]",
+            "done": false
+          }
+        ],
+        "agentPrompt": "Добавь реакцию на выстрел рядом (пригибание и бегство мирных, боевая стойка/укрытие у агрессивных), обязательный Stagger-хитстан при попадании пули и состояние ранения (хромота/отползание/бегство) при низком HP."
+      },
+      {
+        "id": "t_p5_npc_spit",
+        "phaseId": "pack5",
+        "status": "planned",
+        "categories": [
+          "ai",
+          "anim"
+        ],
+        "title": "Блок 1.3 · Реакция NPC на плевок («харчо»)",
+        "trigger": "В связке с FSM и анимацией вытирания лица/одежды",
+        "subtasks": [
+          {
+            "text": "При попадании плевка: мгновенный микро-стан, анимация отвращения и вытирания лица и одежды [Готовность: прерывание текущей реплики/маршрута]",
+            "done": false
+          },
+          {
+            "text": "Ветвление реакции по архетипу: часть NPC впадает в панику/тошноту и убегает, часть мгновенно агрится и лезет в драку [Готовность: настроенное ветвление Flee vs Combat]",
+            "done": false
+          },
+          {
+            "text": "Реакция ближайших прохожих в радиусе 4–6 м: отшатываются в сторону или комментируют инцидент [Готовность: отклик соседних NPC]",
+            "done": false
+          }
+        ],
+        "agentPrompt": "Привяжи попадание плевка по NPC к микро-стану Stagger, клипу отвращения/вытирания лица и одежды, ветвлению реакции по архетипу (бегство/тошнота или мгновенный бой) и реакции соседних прохожих."
+      },
+      {
+        "id": "t_p5_npc_kick",
+        "phaseId": "pack5",
+        "status": "planned",
+        "categories": [
+          "ai",
+          "anim"
+        ],
+        "title": "Блок 1.4 · Реакция NPC на пинок и эффект домино",
+        "trigger": "В связке с физикой Jolt и состояниями Knockdown / Recover",
+        "subtasks": [
+          {
+            "text": "Мгновенное прерывание текущей атаки или действия NPC в момент пинка [Готовность: сбивает замах врага до нанесения урона]",
+            "done": false
+          },
+          {
+            "text": "Физический отлёт назад с инерцией, спотыкание и падение (Knockdown) с последующей анимацией подъёма (Recover) [Готовность: без провала под рельеф]",
+            "done": false
+          },
+          {
+            "text": "Столкновение с окружением и другими NPC: отлёт в стену/урну/витрину или сбивание соседа в очереди как домино [Готовность: цепное сбивание NPC при столкновении]",
+            "done": false
+          }
+        ],
+        "agentPrompt": "Доработай пинок NPC: мгновенное прерывание атаки, физический отлёт с инерцией -> Knockdown -> Recover и цепные столкновения со стенами/урнами и другими NPC в очереди (домино)."
+      },
+      {
+        "id": "t_p5_npc_anims",
+        "phaseId": "pack5",
+        "status": "planned",
+        "categories": [
+          "anim",
+          "ai"
+        ],
+        "title": "Блок 1.5 · Набор анимаций, жёстко привязанных к состояниям FSM",
+        "trigger": "Единый пакет GLTF-анимаций для всех состояний из Блоков 1.1–1.4",
+        "subtasks": [
+          {
+            "text": "Базовые циклы: idle, ходьба, бег, панический бег (руки вверх / пригнувшись), хромота [Готовность: клипы согласованы со скоростями перемещения без скольжения]",
+            "done": false
+          },
+          {
+            "text": "Реакции: хитстан от пули, отвращение/вытирание после плевка, отлёт и падение от пинка, подъём с земли, нокаут (KO) [Готовность: 100% покрытие реакций Stagger/Knockdown/KO]",
+            "done": false
+          },
+          {
+            "text": "Боевые и бытовые: замах/удар, стойка в очереди, осмотр по сторонам при тревоге (Alert) [Готовность: жёсткая 1:1 привязка state -> animation clip]",
+            "done": false
+          }
+        ],
+        "agentPrompt": "Создай и подключи набор анимаций NPC (idle, walk, run, panic_run, limp, stagger_hit, wipe_spit, kick_fall, get_up, ko, melee_hit, queue_wait, alert_look) с жёсткой привязкой к состояниям FSM."
+      },
+      {
+        "id": "t_p5_props_gamefeel",
+        "phaseId": "pack5",
+        "status": "planned",
+        "categories": [
+          "gameplay",
+          "anim",
+          "audio"
+        ],
+        "title": "Блок 3 · Броски подручных предметов и Game Feel окружения",
+        "trigger": "В финале Пакета 5 — опирается на хитстан/падение NPC (объединено с урнами и сигналками)",
+        "subtasks": [
+          {
+            "text": "Подбор и метание подручных предметов (бутылки, коробки, кирпичи, конусы): оглушение/разбитие, сбивание с ног и вылетающие продукты из пакетов прохожих",
+            "done": false
+          },
+          {
+            "text": "Отклик машин и уличных объектов: автосигнализация от пинка/выстрела (свет + звук + реакция NPC), сбиваемые урны/знаки, бьющиеся стёкла",
+            "done": false
+          },
+          {
+            "text": "Тактильный Game Feel: микро-отдача камеры/рук, гильзы, искры попаданий и временный след от плевка на поверхностях и NPC",
+            "done": false
+          }
+        ],
+        "agentPrompt": "Реализуй подбор/бросок предметов (бутылки, коробки, кирпичи, конусы) с вылетом продуктов у прохожих, реакцией окружения (сигналки авто, сбиваемые урны/знаки, стёкла) и эффектами Game Feel (микро-отдача, гильзы, искры, след от плевка)."
+      },
+      {
+        "id": "t_p6_witness_112",
+        "phaseId": "pack6",
+        "status": "planned",
+        "categories": [
+          "ai",
+          "gameplay"
+        ],
+        "title": "Блок 2.1 · Свидетели с телефонами и срываемый звонок в 112",
+        "trigger": "После готовности FSM и прерывания действий пинком/плевком (Пакет 5)",
+        "subtasks": [
+          {
+            "text": "Свидетели с телефонами: при драке/хаосе часть NPC достаёт телефон и снимает беспредел, давая бонус к множителю ущерба",
+            "done": false
+          },
+          {
+            "text": "Звонок в 112 с видимым таймером (4–5 сек) и индикатором над звонящим NPC",
+            "done": false
+          },
+          {
+            "text": "Механика срыва звонка: игрок может прервать вызов 112 пинком, плевком, брошенным предметом или нокаутом до конца таймера",
+            "done": false
+          }
+        ],
+        "agentPrompt": "Добавь свидетелей с телефонами (бонус множителя ущерба за съёмку) и звонок в 112 с видимым 4–5 сек индикатором, который срывается пинком, плевком, броском или нокаутом."
+      },
+      {
+        "id": "t_p6_living_district",
+        "phaseId": "pack6",
+        "status": "planned",
+        "categories": [
+          "ai",
+          "audio",
+          "gameplay"
+        ],
+        "title": "Блок 2.2 · Конфликты NPC между собой, микро-сценки и цикл день/вечер",
+        "trigger": "Расширение живого района поверх архетипов FSM и уличного освещения (Пакет 4–5)",
+        "subtasks": [
+          {
+            "text": "Драки и конфликты NPC между собой: взаимный агр после столкновений/пинков, стычки охранника с хулиганом или курьером, чайки воруют еду",
+            "done": false
+          },
+          {
+            "text": "Дворовые микро-сценки днём (общение у подъездов, вынос мусора, возня у гаражей, ожидание на остановке Siili)",
+            "done": false
+          },
+          {
+            "text": "Цикл день/вечер: вечером загорается свет в окнах, вывеска MAXIMA 24H и у киоска появляются более дерзкие NPC",
+            "done": false
+          }
+        ],
+        "agentPrompt": "Добавь NPC-vs-NPC конфликты (включая охранника, хулиганов, курьера и кражу еды чайками), дневные дворовые микро-сценки и переход день/вечер (свет окон, вывеска MAXIMA 24H, смена контингента у киоска)."
+      },
+      {
+        "id": "t_p6_economy",
+        "phaseId": "pack6",
+        "status": "planned",
+        "categories": [
+          "gameplay",
+          "assets"
+        ],
+        "title": "Блок 4 · Экономика района: TAARA и Киоск Siili 24/7",
+        "trigger": "Объединяет бытовые покупки и интерактив дворов (взамен старого черновика киоска)",
+        "subtasks": [
+          {
+            "text": "Сбор и выбивание пустых бутылок из NPC и дворов, сдача в павильон TAARA (B023) за деньги",
+            "done": false
+          },
+          {
+            "text": "Покупки в киоске Siili 24/7: энергетики (бафф скорости бега и силы пинка) и еда/шашлык (лечение HP)",
+            "done": false
+          },
+          {
+            "text": "Покупка и бросок петард: отвлечение внимания и разгон толпы / очереди в нужном месте",
+            "done": false
+          }
+        ],
+        "agentPrompt": "Реализуй цикл экономики района: сбор/выбивание бутылок и сдача в TAARA за деньги + магазин в киоске Siili 24/7 (энергетик, еда/шашлык, петарды для разгона толпы/очереди)."
+      },
+      {
+        "id": "t_p6_maxima_queue",
+        "phaseId": "pack6",
+        "status": "planned",
+        "categories": [
+          "ai",
+          "gameplay",
+          "anim"
+        ],
+        "title": "Блок 5.1 · Живая очередь за тележками у Maxima X и развилка",
+        "trigger": "Строится на новом FSM, эффекте домино и анимациях стойки/паники (Пакет 5)",
+        "subtasks": [
+          {
+            "text": "Живая очередь снаружи Maxima: люди реально продвигаются по цепочке, берут тележку и заходят в магазин (без статичных манекенов)",
+            "done": false
+          },
+          {
+            "text": "Реакции очереди на стрельбу, хаос, петарды и пинки (разбегание, паника, эффект домино)",
+            "done": false
+          },
+          {
+            "text": "Развилка в духе Postal 2: честно отстоять очередь за тележкой ИЛИ украсть её / влезть без очереди (мгновенный агр очереди и охранника)",
+            "done": false
+          }
+        ],
+        "agentPrompt": "Переделай очередь Maxima в живую систему продвижения (подход к навесу -> взятие тележки -> вход в зал) с реакцией на хаос/петарды/пинки и честной развилкой: выждать очередь или украсть тележку с огром очереди и охранника."
+      },
+      {
+        "id": "t_p6_maxima_interior",
+        "phaseId": "pack6",
+        "status": "planned",
+        "categories": [
+          "assets",
+          "gameplay",
+          "opt"
+        ],
+        "title": "Блок 5.2 · Интерьер Maxima X, физика тележки и интерактивная закупка",
+        "trigger": "После стабильных коллайдеров и физики пропов (Пакет 5)",
+        "subtasks": [
+          {
+            "text": "Интерьер Maxima X: проходимые входные двери, торговый зал, стеллажи, холодильники, кассовая зона и корректные коллайдеры (u16, minFilter: 9987)",
+            "done": false
+          },
+          {
+            "text": "Физика и управление тележкой: захват, катание и руление по улице и внутри магазина без застреваний в дверях",
+            "done": false
+          },
+          {
+            "text": "Интерактивная закупка: подбор товаров с полок и укладка визуально внутрь корзины тележки + оплата на кассе или побег с товаром без оплаты",
+            "done": false
+          }
+        ],
+        "agentPrompt": "Сделай проходимый интерьер Maxima X (зал, стеллажи, холодильники, касса с точными коллайдерами), систему захвата/руления тележкой и укладку товаров в корзину с развилкой «касса vs побег без оплаты»."
+      },
+      {
+        "id": "t_p6_chores",
+        "phaseId": "pack6",
+        "status": "planned",
+        "categories": [
+          "gameplay",
+          "ai"
+        ],
+        "title": "Остальные «Дела на день» в духе Postal 2",
+        "trigger": "Параллельно с Maxima и экономикой (очищено от дублей очереди и киоска)",
+        "subtasks": [
+          {
+            "text": "Сбор подписей у ворчливых жителей (уговоры или запугивание/силовое получение) + обмен на газету",
+            "done": false
+          },
+          {
+            "text": "Квест с посылкой (сбить с крыши/навеса) и тихая/громкая разборка с громким авто во дворе",
+            "done": false
+          },
+          {
+            "text": "Согласование 60-секундной доставки и дневного чеклиста [Tab] со всеми системами района",
+            "done": false
+          }
+        ],
+        "agentPrompt": "Свяжи квесты сбора подписей, посылки и громкого авто со свидетелями, реакциями NPC и экономикой района."
+      },
+      {
+        "id": "t_p7_tts_pipeline",
+        "phaseId": "pack7",
+        "status": "planned",
+        "categories": [
+          "audio",
+          "opt"
+        ],
+        "title": "Блок 6.1 · Локальный пайплайн русской нейронной TTS-озвучки",
+        "trigger": "Выделенный этап аудио после стабилизации всех состояний FSM и сцен",
+        "subtasks": [
+          {
+            "text": "Настроить локальный/бесплатный TTS-генератор (Silero / Piper / RHVoice / аналоги) для пакетной генерации в проект",
+            "done": false
+          },
+          {
+            "text": "Подготовить голосовые профили под архетипы: мужские, женские, пожилые, гопники, охранник Maxima, кассир",
+            "done": false
+          },
+          {
+            "text": "Авто-нормализация громкости, обрезка пауз и экспорт в лёгкий формат движка (.ogg/.wav) без лишнего раздувания ассетов",
+            "done": false
+          }
+        ],
+        "agentPrompt": "Разверни воспроизводимый Python-пайплайн локальной русской нейроозвучки с голосовыми профилями (мужской, женский, пожилой, гопник, охранник, кассир) и нормализацией звука."
+      },
+      {
+        "id": "t_p7_tts_phrases",
+        "phaseId": "pack7",
+        "status": "planned",
+        "categories": [
+          "audio",
+          "ai"
+        ],
+        "title": "Блок 6.2 · Генерация нормализованной базы русских фраз под все ситуации",
+        "trigger": "После готовности триггеров из Пакетов 5–6 (чтобы покрыть 100% событий)",
+        "subtasks": [
+          {
+            "text": "Сформировать словарь фраз по категориям: очередь Maxima, кража тележки/товара, плевок/отвращение, пинок/боль",
+            "done": false
+          },
+          {
+            "text": "Сгенерировать боевые и панические фразы: выстрелы/паника, звонок в 112, драка NPC-vs-NPC, ранение",
+            "done": false
+          },
+          {
+            "text": "Сгенерировать фоновый трёп во дворах 2003 года (остановка, киоск, подъезд, касса)",
+            "done": false
+          }
+        ],
+        "agentPrompt": "Сгенерируй и проверь на слух полный каталог русских реплик под очередь, кражу тележки, плевок, пинок, стрельбу/панику, звонок 112, драку и фоновые разговоры."
+      },
+      {
+        "id": "t_p7_tts_manager",
+        "phaseId": "pack7",
+        "status": "planned",
+        "categories": [
+          "audio",
+          "ai",
+          "opt"
+        ],
+        "title": "Блок 6.3 · 3D-менеджер барков NPC в скриптах (приоритеты и кулдауны)",
+        "trigger": "Финальная интеграция озвучки в scripts/demo.as и audio-слоты",
+        "subtasks": [
+          {
+            "text": "Реализовать 3D-позиционирование речи NPC через playModelSound с дистанционным затуханием",
+            "done": false
+          },
+          {
+            "text": "Ввести систему приоритетов (боль/112/выстрел > очередь/тревога > фоновый трёп) и анти-спам кулдауны на актёра и сцену",
+            "done": false
+          },
+          {
+            "text": "Проверить в толпе у Maxima, что реплики не наслаиваются хором и не обрывают важные сюжетные подсказки",
+            "done": false
+          }
+        ],
+        "agentPrompt": "Интегрируй в AngelScript менеджер 3D-барков NPC с приоритетами, лимитом одновременных голосов и кулдаунами, синхронизировав audio-слоты в levels/musta.json и workspace/."
+      },
+      {
+        "id": "t_p8_1",
+        "phaseId": "pack8",
+        "status": "planned",
+        "categories": [
+          "assets",
+          "gameplay"
+        ],
+        "title": "Открытые гаражи и интерьер TTHK",
+        "trigger": "После готовности Maxima X, экономики и озвучки",
+        "subtasks": [
+          {
+            "text": "1–2 открытых гаража с верстаком, канистрами и лутом",
+            "done": false
+          },
+          {
+            "text": "Разбивка корпуса TTHK B169 на отдельные .gltf для интерьера",
+            "done": false
+          },
+          {
+            "text": "Тайники за павильоном тары B023 и во дворах",
+            "done": false
+          }
+        ]
+      },
+      {
+        "id": "t_p8_2",
+        "phaseId": "pack8",
+        "status": "planned",
+        "categories": [
+          "audio",
+          "opt"
+        ],
+        "title": "3D-звук среды, радио 2003 и финальная полировка",
+        "trigger": "Финальный проход перед играбельным релизным билдом",
+        "subtasks": [
+          {
+            "text": "Амбиент дворов, радио 2003 в гаражах и у киоска, баланс громкости со звуком барков (Пакет 7)",
+            "done": false
+          },
+          {
+            "text": "Финальная проверка всех коллизий, LOD/тумана и регрессии производительности",
+            "done": false
+          },
+          {
+            "text": "Синхронизация и чистка релизного билда в workspace/",
+            "done": false
+          }
         ]
       }
     ];
@@ -893,7 +1580,7 @@
     // =========================================================================
     // 4. APPLICATION STATE & STORAGE
     // =========================================================================
-    const STORAGE_KEY = 'mustamae_2003_roadmap_v1';
+    const STORAGE_KEY = 'mustamae_2003_roadmap_v2';
 
     function detectEditMode() {
       const params = new URLSearchParams(window.location.search);
@@ -1243,6 +1930,8 @@
 
     function renderTimeline() {
       const grid = document.getElementById('timelineGrid');
+      grid.style.gridTemplateColumns = 'repeat(' + PHASES.length + ', minmax(275px, 1fr))';
+      grid.style.minWidth = (PHASES.length * 290) + 'px';
       const visibleTasks = filterTasks(state.tasks);
 
       // ROW 1: Atmospheric Banner Cards
@@ -1644,11 +2333,11 @@
     function openAddModal() {
       const phaseSel = document.getElementById('newPhase');
       phaseSel.innerHTML = PHASES.map(p => `<option value="${p.id}">${escapeHtml(p.code)} — ${escapeHtml(p.title)}</option>`).join('');
-      phaseSel.value = 'pack1';
+      phaseSel.value = 'pack5';
       state.newSelectedCats = ['gameplay'];
       renderNewCategoryPicker();
       document.getElementById('addTaskForm').reset();
-      phaseSel.value = 'pack1';
+      phaseSel.value = 'pack5';
       const modal = document.getElementById('addModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
